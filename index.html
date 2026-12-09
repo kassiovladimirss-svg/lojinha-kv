@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Burguer House - peça hambúrgueres, porções e bebidas.">
+  <title>Burguer House | Delivery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <nav class="navbar">
+      <a class="logo" href="#inicio">🍔 BURGUER HOUSE</a>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <button class="botao-carrinho" onclick="mostrarCarrinho()">🛒 Carrinho (<span id="quantidade">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner" id="inicio">
+      <div class="banner-conteudo">
+        <span class="etiqueta">FEITO NA HORA, DO SEU JEITO</span>
+        <h1>Seu próximo lanche favorito está aqui.</h1>
+        <p>Hambúrgueres caprichados, acompanhamentos e bebidas para matar sua fome.</p>
+        <a class="botao" href="#cardapio">Ver cardápio</a>
+      </div>
+    </section>
+
+    <section class="beneficios">
+      <article><span>🍔</span><div><strong>Feito na hora</strong><small>Preparado com cuidado</small></div></article>
+      <article><span>🛵</span><div><strong>Delivery</strong><small>Receba onde estiver</small></div></article>
+      <article><span>⭐</span><div><strong>Muito sabor</strong><small>Seu momento merece</small></div></article>
+    </section>
+
+    <section class="secao-cardapio" id="cardapio">
+      <div class="titulo-secao">
+        <span class="etiqueta">ESCOLHA O SEU</span>
+        <h2>Nosso cardápio</h2>
+        <p>Adicione seus favoritos ao carrinho.</p>
+      </div>
+      <div class="filtros" id="filtros">
+        <button class="filtro ativo" data-categoria="Todos">Todos</button>
+        <button class="filtro" data-categoria="Hambúrgueres">Hambúrgueres</button>
+        <button class="filtro" data-categoria="Acompanhamentos">Acompanhamentos</button>
+        <button class="filtro" data-categoria="Bebidas">Bebidas</button>
+      </div>
+      <div class="produtos" id="listaProdutos"></div>
+    </section>
+
+    <section class="carrinho-secao" id="carrinho">
+      <div class="carrinho-cabecalho">
+        <div><span class="etiqueta">SEU PEDIDO</span><h2>Carrinho</h2></div>
+        <span class="contador" id="resumoQuantidade">0 itens</span>
+      </div>
+      <div id="itensCarrinho" class="itens-carrinho">Seu carrinho está vazio.</div>
+      <div class="resumo">
+        <strong>Total</strong>
+        <strong>R$ <span id="total">0,00</span></strong>
+      </div>
+      <button class="botao finalizar" onclick="finalizarPedido()">Continuar pedido</button>
+      <p class="aviso">Demonstração: o pedido não é enviado nem cobrado.</p>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <a class="logo" href="#inicio">🍔 BURGUER HOUSE</a>
+    <p>Delivery de qualidade e muito sabor.</p>
+    <p>Contato fictício: (51) 99999-9999</p>
+    <small>© 2026 Burguer House. Projeto demonstrativo.</small>
+  </footer>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
