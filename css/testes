@@ -1,1 +1,808 @@
+CSS-1.0-TEST_FILE
 
+/* =====================================================
+   BURGUER HOUSE - ESTILIZAÇÃO
+===================================================== */
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf8f4;
+    color: #24211f;
+    line-height: 1.6;
+}
+
+.container {
+    width: 92%;
+    max-width: 1160px;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* 2. CABEÇALHO */
+
+.topo {
+    background: #171614;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #ff9d22;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #ff9d22;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-login,
+.botao-carrinho,
+.menu-toggle {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-login {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+}
+
+.botao-carrinho {
+    background: #ff9d22;
+    font-weight: bold;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    font-size: 24px;
+}
+
+
+/* 3. BANNER E CARROSSEL */
+
+.hero {
+    height: 560px;
+    background: #171614;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slides,
+.slide {
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    background-image:
+        linear-gradient(90deg, #000d, #0005),
+        var(--foto);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: .7s;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-content {
+    color: white;
+    padding-bottom: 20px;
+}
+
+.tag {
+    color: #ff9d22;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.hero p {
+    max-width: 510px;
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #ff9d22;
+    color: #171614;
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #ffb44f;
+}
+
+.slide-arrow {
+    position: absolute;
+    top: 48%;
+    background: #3339;
+    color: white;
+    border: 0;
+    padding: 8px 14px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+.slide-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #ff9d22;
+    width: 25px;
+    border-radius: 10px;
+}
+
+
+/* 4. BENEFÍCIOS */
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.beneficios article {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.beneficios article > span {
+    font-size: 28px;
+}
+
+.beneficios strong,
+.beneficios small {
+    display: block;
+}
+
+.beneficios small {
+    color: #827b73;
+}
+
+
+/* 5. SEÇÕES */
+
+.section {
+    padding: 70px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.cart-title h2 {
+    font-size: 35px;
+}
+
+.section-heading p {
+    color: #817970;
+}
+
+
+/* 6. BUSCA E FILTROS */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 9px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+    background: #211e1a;
+    color: white;
+}
+
+.search {
+    width: 240px;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+
+/* 7. PRODUTOS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-category {
+    color: #d47b16;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-info h3 {
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.product-info p {
+    color: #817970;
+    font-size: 14px;
+    min-height: 48px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.add-btn {
+    background: #211e1a;
+    color: white;
+    border: 0;
+    padding: 10px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #ff9d22;
+    color: black;
+}
+
+
+/* 8. PROMOÇÃO */
+
+.promo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 25px 0 80px;
+}
+
+.promo h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.promo p {
+    color: #756e66;
+    margin-bottom: 20px;
+}
+
+.promo img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* 9. CARRINHO */
+
+.cart-section {
+    padding-top: 55px;
+}
+
+.cart-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.item-count {
+    background: #f0e9df;
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+.cart-items,
+.checkout {
+    background: white;
+    padding: 22px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.empty {
+    color: #847c73;
+    padding: 20px 0;
+}
+
+.cart-row {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-row img {
+    width: 76px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-row small {
+    color: #817970;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 6px;
+}
+
+.quantity button {
+    width: 25px;
+    height: 25px;
+    border: 0;
+    cursor: pointer;
+}
+
+.remove {
+    background: none;
+    border: 0;
+    color: #b34a36;
+    cursor: pointer;
+}
+
+
+/* 10. FINALIZAÇÃO */
+
+.checkout h3 {
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+}
+
+.total-line {
+    border-top: 1px solid #ddd;
+    margin-top: 8px;
+    padding-top: 16px;
+    font-size: 18px;
+}
+
+.checkout label,
+.modal-card label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 6px;
+}
+
+.checkout select,
+.checkout textarea,
+.modal-card input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.full {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.demo-note {
+    display: block;
+    color: #928a81;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* 11. NEWSLETTER */
+
+.newsletter {
+    background: #211e1a;
+    color: white;
+    padding: 45px 0;
+}
+
+.newsletter-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.newsletter h2 {
+    font-size: 30px;
+}
+
+.newsletter p {
+    color: #ccc;
+}
+
+.newsletter form {
+    display: flex;
+    gap: 8px;
+    width: 440px;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+}
+
+
+/* 12. RODAPÉ */
+
+footer {
+    background: #151412;
+    color: white;
+    padding: 38px 0 15px;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer-inner p {
+    color: #bdb5aa;
+    font-size: 14px;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #35312c;
+    margin-top: 30px;
+    padding-top: 15px;
+    color: #827b73;
+    font-size: 12px;
+}
+
+
+/* 13. LOGIN E CADASTRO */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    z-index: 50;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-card {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.modal-card h2 {
+    font-size: 30px;
+}
+
+.modal-close {
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    border: 0;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.switch-auth {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.switch-auth button {
+    border: 0;
+    background: none;
+    color: #c66b08;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* 14. NOTIFICAÇÕES */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #211e1a;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    opacity: 0;
+    transition: .3s;
+    z-index: 80;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+
+/* 15. RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #171614;
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .beneficios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .promo {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .btn-login,
+    .botao-carrinho {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        height: 490px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .beneficios {
+        gap: 15px;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .products,
+    .promo {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+    .promo img {
+        height: 240px;
+    }
+
+    .cart-row {
+        grid-template-columns: 60px 1fr auto;
+        gap: 9px;
+    }
+
+    .cart-row img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .newsletter-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .newsletter form {
+        width: 100%;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-inner > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .cart-title h2 {
+        font-size: 28px;
+    }
+}
