@@ -1,79 +1,776 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Burguer House - peça hambúrgueres, porções e bebidas.">
-  <title>Burguer House | Delivery</title>
-  <link rel="stylesheet" href="css/style.css">
+    <!-- CONFIGURAÇÕES DO DOCUMENTO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Burguer House - hambúrgueres, porções e bebidas.">
+
+    <title>Burguer House | Delivery</title>
+
+    <!-- FONTES DO GOOGLE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ARQUIVO CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 <body>
-  <header class="topo">
-    <nav class="navbar">
-      <a class="logo" href="#inicio">🍔 BURGUER HOUSE</a>
-      <ul>
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#cardapio">Cardápio</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-      <button class="botao-carrinho" onclick="mostrarCarrinho()">🛒 Carrinho (<span id="quantidade">0</span>)</button>
-    </nav>
-  </header>
 
-  <main>
-    <section class="banner" id="inicio">
-      <div class="banner-conteudo">
-        <span class="etiqueta">FEITO NA HORA, DO SEU JEITO</span>
-        <h1>Seu próximo lanche favorito está aqui.</h1>
-        <p>Hambúrgueres caprichados, acompanhamentos e bebidas para matar sua fome.</p>
-        <a class="botao" href="#cardapio">Ver cardápio</a>
-      </div>
-    </section>
+    <!-- =================================================
+         1. CABEÇALHO E MENU DE NAVEGAÇÃO
+    ================================================== -->
 
-    <section class="beneficios">
-      <article><span>🍔</span><div><strong>Feito na hora</strong><small>Preparado com cuidado</small></div></article>
-      <article><span>🛵</span><div><strong>Delivery</strong><small>Receba onde estiver</small></div></article>
-      <article><span>⭐</span><div><strong>Muito sabor</strong><small>Seu momento merece</small></div></article>
-    </section>
+    <header class="topo">
 
-    <section class="secao-cardapio" id="cardapio">
-      <div class="titulo-secao">
-        <span class="etiqueta">ESCOLHA O SEU</span>
-        <h2>Nosso cardápio</h2>
-        <p>Adicione seus favoritos ao carrinho.</p>
-      </div>
-      <div class="filtros" id="filtros">
-        <button class="filtro ativo" data-categoria="Todos">Todos</button>
-        <button class="filtro" data-categoria="Hambúrgueres">Hambúrgueres</button>
-        <button class="filtro" data-categoria="Acompanhamentos">Acompanhamentos</button>
-        <button class="filtro" data-categoria="Bebidas">Bebidas</button>
-      </div>
-      <div class="produtos" id="listaProdutos"></div>
-    </section>
+        <nav class="navbar container">
 
-    <section class="carrinho-secao" id="carrinho">
-      <div class="carrinho-cabecalho">
-        <div><span class="etiqueta">SEU PEDIDO</span><h2>Carrinho</h2></div>
-        <span class="contador" id="resumoQuantidade">0 itens</span>
-      </div>
-      <div id="itensCarrinho" class="itens-carrinho">Seu carrinho está vazio.</div>
-      <div class="resumo">
-        <strong>Total</strong>
-        <strong>R$ <span id="total">0,00</span></strong>
-      </div>
-      <button class="botao finalizar" onclick="finalizarPedido()">Continuar pedido</button>
-      <p class="aviso">Demonstração: o pedido não é enviado nem cobrado.</p>
-    </section>
-  </main>
+            <!-- LOGO -->
+            <a class="logo" href="#inicio">
+                🍔 BURGER <span>HOUSE</span>
+            </a>
 
-  <footer id="contato">
-    <a class="logo" href="#inicio">🍔 BURGUER HOUSE</a>
-    <p>Delivery de qualidade e muito sabor.</p>
-    <p>Contato fictício: (51) 99999-9999</p>
-    <small>© 2026 Burguer House. Projeto demonstrativo.</small>
-  </footer>
+            <!-- BOTÃO DO MENU MOBILE -->
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
 
-  <script src="js/produtos.js"></script>
-  <script src="js/script.js"></script>
+            <!-- LINKS DE NAVEGAÇÃO -->
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+
+            </ul>
+
+            <!-- AÇÕES DO MENU -->
+            <div class="nav-actions">
+
+                <button class="btn-login" id="abrirLogin">
+                    Entrar
+                </button>
+
+                <button class="botao-carrinho" id="irCarrinho">
+                    🛒 <span id="quantidade">0</span>
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =================================================
+         2. CONTEÚDO PRINCIPAL
+    ================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             2.1 BANNER PRINCIPAL E CARROSSEL
+        ================================================== -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-slides">
+
+                <!-- SLIDE 1 -->
+                <article
+                    class="slide active"
+                    style="--foto:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85')"
+                >
+
+                    <div class="hero-content container">
+
+                        <span class="tag">
+                            SABOR QUE MARCA
+                        </span>
+
+                        <h1>
+                            O hambúrguer perfeito<br>
+                            existe. E está aqui.
+                        </h1>
+
+                        <p>
+                            Ingredientes selecionados, combinações
+                            irresistíveis e muito capricho em cada pedido.
+                        </p>
+
+                        <a class="btn-primary" href="#cardapio">
+                            Peça agora <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SLIDE 2 -->
+                <article
+                    class="slide"
+                    style="--foto:url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1800&q=85')"
+                >
+
+                    <div class="hero-content container">
+
+                        <span class="tag">
+                            COMBOS ESPECIAIS
+                        </span>
+
+                        <h1>
+                            Seu momento merece<br>
+                            um combo completo.
+                        </h1>
+
+                        <p>
+                            Hambúrguer, batata crocante e bebida gelada
+                            para deixar o dia melhor.
+                        </p>
+
+                        <a class="btn-primary" href="#cardapio">
+                            Ver ofertas <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SLIDE 3 -->
+                <article
+                    class="slide"
+                    style="--foto:url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1800&q=85')"
+                >
+
+                    <div class="hero-content container">
+
+                        <span class="tag">
+                            ACOMPANHAMENTOS
+                        </span>
+
+                        <h1>
+                            Complete seu pedido<br>
+                            com muito sabor.
+                        </h1>
+
+                        <p>
+                            Porções para compartilhar — ou aproveitar
+                            só para você.
+                        </p>
+
+                        <a class="btn-primary" href="#cardapio">
+                            Escolher produtos <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- CONTROLES DO CARROSSEL -->
+
+            <button
+                class="slide-arrow prev"
+                id="slidePrev"
+                aria-label="Slide anterior"
+            >
+                ‹
+            </button>
+
+            <button
+                class="slide-arrow next"
+                id="slideNext"
+                aria-label="Próximo slide"
+            >
+                ›
+            </button>
+
+
+            <!-- INDICADORES DOS SLIDES -->
+
+            <div class="slide-dots" id="slideDots">
+
+                <button class="dot active" aria-label="Slide 1"></button>
+                <button class="dot" aria-label="Slide 2"></button>
+                <button class="dot" aria-label="Slide 3"></button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             2.2 BENEFÍCIOS DA BURGUER HOUSE
+        ================================================== -->
+
+        <section class="beneficios container">
+
+            <article>
+                <span>🍔</span>
+
+                <div>
+                    <strong>Feito na hora</strong>
+                    <small>Preparado com cuidado</small>
+                </div>
+            </article>
+
+
+            <article>
+                <span>🛵</span>
+
+                <div>
+                    <strong>Delivery prático</strong>
+                    <small>Peça sem sair de casa</small>
+                </div>
+            </article>
+
+
+            <article>
+                <span>⭐</span>
+
+                <div>
+                    <strong>Ingredientes selecionados</strong>
+                    <small>Qualidade em cada mordida</small>
+                </div>
+            </article>
+
+
+            <article>
+                <span>💳</span>
+
+                <div>
+                    <strong>Pagamento facilitado</strong>
+                    <small>Pix, cartão ou dinheiro</small>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             2.3 CARDÁPIO E LISTAGEM DE PRODUTOS
+        ================================================== -->
+
+        <section class="section container" id="cardapio">
+
+            <!-- TÍTULO DO CARDÁPIO -->
+
+            <div class="section-heading">
+
+                <span class="tag">
+                    ESCOLHA O SEU
+                </span>
+
+                <h2>Nosso cardápio</h2>
+
+                <p>
+                    Seu próximo favorito está a poucos cliques.
+                </p>
+
+            </div>
+
+
+            <!-- BUSCA E FILTROS -->
+
+            <div class="toolbar">
+
+                <div class="filters" id="filtros">
+
+                    <button class="filter active" data-categoria="Todos">
+                        Todos
+                    </button>
+
+                    <button class="filter" data-categoria="Hambúrgueres">
+                        Hambúrgueres
+                    </button>
+
+                    <button class="filter" data-categoria="Acompanhamentos">
+                        Acompanhamentos
+                    </button>
+
+                    <button class="filter" data-categoria="Bebidas">
+                        Bebidas
+                    </button>
+
+                </div>
+
+
+                <!-- CAMPO DE BUSCA -->
+
+                <input
+                    id="campoBusca"
+                    class="search"
+                    type="search"
+                    placeholder="Buscar no cardápio..."
+                >
+
+            </div>
+
+
+            <!-- PRODUTOS CARREGADOS PELO JAVASCRIPT -->
+
+            <div class="products" id="listaProdutos"></div>
+
+        </section>
+
+
+        <!-- =================================================
+             2.4 SOBRE A BURGUER HOUSE
+        ================================================== -->
+
+        <section class="promo container" id="sobre">
+
+            <div>
+
+                <span class="tag">
+                    BURGUER HOUSE
+                </span>
+
+                <h2>
+                    Mais que um lanche.<br>
+                    Uma experiência.
+                </h2>
+
+                <p>
+                    Da escolha dos ingredientes ao preparo, cada detalhe
+                    é pensado para entregar sabor, qualidade e praticidade.
+                </p>
+
+                <a href="#cardapio" class="btn-primary">
+                    Conheça o cardápio →
+                </a>
+
+            </div>
+
+
+            <!-- IMAGEM PROMOCIONAL -->
+
+            <img
+                src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1000&q=85"
+                alt="Hambúrguer artesanal com queijo"
+            >
+
+        </section>
+
+
+        <!-- =================================================
+             2.5 CARRINHO DE COMPRAS
+        ================================================== -->
+
+        <section class="section container cart-section" id="carrinho">
+
+
+            <!-- TÍTULO DO CARRINHO -->
+
+            <div class="cart-title">
+
+                <div>
+
+                    <span class="tag">
+                        SEU PEDIDO
+                    </span>
+
+                    <h2>Meu carrinho</h2>
+
+                </div>
+
+                <span class="item-count" id="resumoQuantidade">
+                    0 itens
+                </span>
+
+            </div>
+
+
+            <!-- CONTEÚDO DO CARRINHO -->
+
+            <div class="cart-layout">
+
+
+                <!-- LISTA DE ITENS -->
+
+                <div class="cart-items" id="itensCarrinho">
+
+                    <p class="empty">
+                        Seu carrinho está vazio.
+                        Escolha algo delicioso no cardápio!
+                    </p>
+
+                </div>
+
+
+                <!-- RESUMO E FINALIZAÇÃO -->
+
+                <aside class="checkout">
+
+                    <h3>Resumo do pedido</h3>
+
+
+                    <!-- SUBTOTAL -->
+
+                    <div class="summary-line">
+
+                        <span>Subtotal</span>
+
+                        <strong>
+                            R$ <span id="subtotal">0,00</span>
+                        </strong>
+
+                    </div>
+
+
+                    <!-- TAXA DE ENTREGA -->
+
+                    <div class="summary-line">
+
+                        <span>Entrega</span>
+
+                        <strong id="valorEntrega">
+                            R$ 5,00
+                        </strong>
+
+                    </div>
+
+
+                    <!-- VALOR TOTAL -->
+
+                    <div class="summary-line total-line">
+
+                        <span>Total</span>
+
+                        <strong>
+                            R$ <span id="total">0,00</span>
+                        </strong>
+
+                    </div>
+
+
+                    <!-- FORMA DE PAGAMENTO -->
+
+                    <label for="pagamento">
+                        Forma de pagamento
+                    </label>
+
+                    <select id="pagamento">
+
+                        <option value="Pix">Pix</option>
+
+                        <option value="Cartão de crédito">
+                            Cartão de crédito
+                        </option>
+
+                        <option value="Cartão de débito">
+                            Cartão de débito
+                        </option>
+
+                        <option value="Dinheiro">
+                            Dinheiro
+                        </option>
+
+                    </select>
+
+
+                    <!-- ENDEREÇO DE ENTREGA -->
+
+                    <label for="endereco">
+                        Endereço para entrega
+                    </label>
+
+                    <textarea
+                        id="endereco"
+                        rows="2"
+                        placeholder="Rua, número, bairro e complemento"
+                    ></textarea>
+
+
+                    <!-- BOTÃO DE FINALIZAÇÃO -->
+
+                    <button class="btn-primary full" id="finalizarPedido">
+                        Finalizar pedido
+                    </button>
+
+
+                    <!-- AVISO DO PROJETO -->
+
+                    <small class="demo-note">
+                        Projeto demonstrativo: nenhum pagamento é
+                        processado e nenhum pedido real é enviado.
+                    </small>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             2.6 NEWSLETTER
+        ================================================== -->
+
+        <section class="newsletter">
+
+            <div class="container newsletter-inner">
+
+                <div>
+
+                    <span class="tag">
+                        NOVIDADES
+                    </span>
+
+                    <h2>Fique por dentro das ofertas!</h2>
+
+                    <p>
+                        Cadastre seu e-mail para receber novidades
+                        da Burguer House.
+                    </p>
+
+                </div>
+
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+
+                <form id="formNewsletter">
+
+                    <input
+                        type="email"
+                        placeholder="Seu melhor e-mail"
+                        required
+                    >
+
+                    <button class="btn-primary">
+                        Cadastrar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================================
+         3. RODAPÉ E INFORMAÇÕES DE CONTATO
+    ================================================== -->
+
+    <footer id="contato">
+
+        <div class="container footer-inner">
+
+
+            <!-- IDENTIDADE DA LOJA -->
+
+            <div>
+
+                <a class="logo" href="#inicio">
+                    🍔 BURGER <span>HOUSE</span>
+                </a>
+
+                <p>
+                    Delivery de qualidade e muito sabor.
+                </p>
+
+            </div>
+
+
+            <!-- CONTATO -->
+
+            <div>
+
+                <strong>Contato</strong>
+
+                <p>(51) 99999-9999</p>
+
+                <p>contato@burgerhouse.exemplo</p>
+
+            </div>
+
+
+            <!-- HORÁRIO DE FUNCIONAMENTO -->
+
+            <div>
+
+                <strong>Horário</strong>
+
+                <p>Todos os dias</p>
+
+                <p>18h às 23h</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIREITOS AUTORAIS -->
+
+        <div class="copyright">
+            © 2026 Burger House. Projeto demonstrativo.
+        </div>
+
+    </footer>
+
+
+    <!-- =================================================
+         4. MODAL DE LOGIN E CADASTRO
+    ================================================== -->
+
+    <div class="modal" id="modalLogin" aria-hidden="true">
+
+        <div class="modal-card">
+
+
+            <!-- BOTÃO FECHAR -->
+
+            <button
+                class="modal-close"
+                data-close="modalLogin"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+
+
+            <!-- CABEÇALHO DO MODAL -->
+
+            <span class="tag">
+                ÁREA DO CLIENTE
+            </span>
+
+            <h2 id="tituloLogin">
+                Entrar na conta
+            </h2>
+
+            <p id="textoLogin">
+                Acesse para acompanhar sua experiência.
+            </p>
+
+
+            <!-- FORMULÁRIO DE LOGIN -->
+
+            <form id="formLogin">
+
+
+                <!-- CAMPO DE NOME PARA CADASTRO -->
+
+                <label for="nomeLogin" id="labelNome" class="hidden">
+                    Nome
+                </label>
+
+                <input
+                    id="nomeLogin"
+                    class="hidden"
+                    type="text"
+                    placeholder="Seu nome"
+                >
+
+
+                <!-- CAMPO DE E-MAIL -->
+
+                <label for="emailLogin">
+                    E-mail
+                </label>
+
+                <input
+                    id="emailLogin"
+                    type="email"
+                    placeholder="voce@email.com"
+                    required
+                >
+
+
+                <!-- CAMPO DE SENHA -->
+
+                <label for="senhaLogin">
+                    Senha
+                </label>
+
+                <input
+                    id="senhaLogin"
+                    type="password"
+                    placeholder="Mínimo de 4 caracteres"
+                    minlength="4"
+                    required
+                >
+
+
+                <!-- BOTÃO DE ENVIO -->
+
+                <button class="btn-primary full" id="enviarLogin">
+                    Entrar
+                </button>
+
+            </form>
+
+
+            <!-- ALTERNAR ENTRE LOGIN E CADASTRO -->
+
+            <p class="switch-auth">
+
+                <span id="textoAlternar">
+                    Ainda não tem conta?
+                </span>
+
+                <button id="alternarLogin">
+                    Criar cadastro
+                </button>
+
+            </p>
+
+
+            <!-- AVISO DE SEGURANÇA -->
+
+            <p class="demo-note">
+                Cadastro local de demonstração.
+                Não use uma senha real ou reutilizada.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         5. NOTIFICAÇÕES DO SITE
+    ================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+    ></div>
+
+
+    <!-- =================================================
+         6. ARQUIVOS JAVASCRIPT
+    ================================================== -->
+
+    <!-- DADOS DOS PRODUTOS -->
+
+    <script src="js/produtos.js"></script>
+
+    <!-- FUNCIONAMENTO GERAL DO SITE -->
+
+    <script src="js/script.js"></script>
+
 </body>
 </html>
